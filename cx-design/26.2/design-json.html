@@ -428,6 +428,208 @@ If you are using the <a href="https://github.com/bsi-software/bsi-cx-design-buil
 </div>
 </div>
 <div class="sect1">
+<h2 id="prefix-relative-urls"><a class="anchor local" href="#prefix-relative-urls"></a>Prefixing Relative URLs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When BSI CX renders an e-mail, a landing page or a teaser, it prefixes the relative URLs in the HTML with the base URL of the design on the resource server. Thus, images and links also work outside BSI CX, for example in email clients, which don’t support a <code>&lt;base&gt;</code> tag. Images of the media library are referenced with URLs like <code>../&lt;media item&gt;/image.jpg</code> and are resolved the same way.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This doesn’t apply to websites. Website content uses the placeholder <code>{{designBaseUrl}}</code> in front of every design resource URL.
+</td>
+</tr>
+</tbody></table>
+</div>
+<div class="paragraph">
+<p>URLs that are already absolute (e.g. <code><a href="https://…​" class="bare">https://…​</a>;</code>, <code>mailto:…​</code>, <code>//cdn.example.org/…​</code>) or start with <code>/</code> are not changed.</p>
+</div>
+<div class="paragraph">
+<p>By default, relative URLs are prefixed in the following elements and attributes:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code>, <code>area</code>, <code>base</code>, <code>link</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>href</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>applet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>codebase</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>audio</code>, <code>embed</code>, <code>script</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>blockquote</code>, <code>del</code>, <code>ins</code>, <code>q</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cite</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>body</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>background</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>button</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>formaction</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>command</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>icon</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>form</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>action</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>frame</code>, <code>iframe</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>longdesc</code>, <code>src</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>head</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>profile</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>html</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>manifest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>img</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>longdesc</code>, <code>src</code>, <code>srcset</code>, <code>usemap</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>input</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>formaction</code>, <code>src</code>, <code>usemap</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>object</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>classid</code>, <code>codebase</code>, <code>data</code>, <code>usemap</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>source</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src</code>, <code>srcset</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>video</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>poster</code>, <code>src</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>All other elements and attributes are left unchanged, unless the design configures them as described below.</p>
+</div>
+<div class="sect2">
+<h3 id="prefix-relative-urls-mappings"><a class="anchor local" href="#prefix-relative-urls-mappings"></a>Additional Elements and Attributes</h3>
+<div class="paragraph">
+<p>A template, e.g. a Handlebars content element, may place URLs in elements and attributes that are not in the list above. For instance, a background image of a table cell for email clients. Such elements and attributes can be added with the property <code>htmlProcessing.prefixRelativeUrlMappings</code>. The key is the element name, the value is the list of attribute names.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The property <code>htmlProcessing</code> is available in BSI CX versions greater than <code>25.2.35</code>. Older versions ignore it silently, i.e. the design can be uploaded, but the URLs in the additional elements and attributes are not prefixed.
+</td>
+</tr>
+</tbody></table>
+</div>
+<div class="listingblock">
+<div class="title">Prefixing relative URLs in additional elements and attributes</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">"htmlProcessing": {
+  "prefixRelativeUrlMappings": {
+    "td": ["src", "background", "srcset"] <i class="conum" data-value="1"></i><b>(1)</b>
+  }
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tbody><tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td><code>&lt;td background="../e1164b6f/bg.jpg"&gt;</code> becomes <code>&lt;td background="https://[cx-host]/e1164b6f/bg.jpg"&gt;</code>. The attribute <code>srcset</code> is parsed as image source set: the URL of each entry is prefixed.
+<div class="ulist">
+<ul>
+<li>
+<p>The mappings are added to the default list above, they never replace it.</p>
+</li>
+<li>
+<p>Every relative URL in these attributes is prefixed, not only URLs starting with <code>../</code>.</p>
+</li>
+<li>
+<p>Element and attribute names must be lowercase and must not be empty. Otherwise, the upload of the design fails with a validation error.</p>
+</li>
+</ul>
+</div></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="prefix-relative-urls-style"><a class="anchor local" href="#prefix-relative-urls-style"></a>URLs in Style Attributes</h3>
+<div class="paragraph">
+<p>If the feature <code>prefixRelativeUrlsInStyleAttribute</code> is active, relative URLs in CSS <code>url()</code> functions of <code>style</code> attributes are prefixed, independent of the CSS property.</p>
+</div>
+<div class="listingblock">
+<div class="title">Prefixing a URL in a style attribute</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-html hljs" data-lang="html">&lt;!-- design --&gt;
+&lt;td style="background: url('../e1164b6f/bg.jpg') center / cover no-repeat;"&gt;
+&lt;!-- rendered e-mail --&gt;
+&lt;td style="background: url('https://.../e1164b6f/bg.jpg') center / cover no-repeat;"&gt;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="prefix-relative-urls-mso"><a class="anchor local" href="#prefix-relative-urls-mso"></a>URLs in MSO Conditional Comments</h3>
+<div class="paragraph">
+<p>Outlook renders background images with VML elements inside MSO conditional comments, e.g. <code>&lt;!--[if gte mso 9]&gt;…​&lt;![endif]-→</code>. The content of a comment is not parsed as HTML. If the feature <code>prefixRelativeUrlsInMsoComments</code> is active, URLs starting with <code>./</code> or <code>../</code> are prefixed in quoted attribute values and CSS <code>url()</code> functions inside comments starting with <code>[if</code>.</p>
+</div>
+<div class="listingblock">
+<div class="title">Prefixing URLs in an MSO conditional comment</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-html hljs" data-lang="html">&lt;!--[if gte mso 9]&gt;
+&lt;v:image xmlns:v="urn:schemas-microsoft-com:vml" src="../e1164b6f/bg.jpg" style="width: 480pt; height: 300pt;" /&gt;
+&lt;v:textbox inset="0,0,0,0"&gt;
+&lt;![endif]--&gt;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_url_encoding_and_handlebars"><a class="anchor local" href="#_url_encoding_and_handlebars"></a>URL Encoding and Handlebars</h3>
+<div class="paragraph">
+<p>When working with template element parts, you will usually use double-braced Handlebars placeholders such as <code>{{foo}}</code>.
+They work for most values, including URLs to media library items and other URLs.</p>
+</div>
+<div class="paragraph">
+<p>Note, however, that double-braced placeholders HTML-encode their output. If a URL contains
+query parameters, this extra encoding can break them (for example, <code>&amp;</code> becomes <code>&amp;</code>).</p>
+</div>
+<div class="paragraph">
+<p>If you need to output a URL with query parameters in a template part, use the triple-braced
+notation <code>{{{foo}}}</code> instead. It outputs the raw string without encoding.
+Only use it for values you trust, because unescaped output can lead to XSS vulnerabilities.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="design-schema-version"><a class="anchor local" href="#design-schema-version"></a>Design Schema Version</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -502,6 +704,36 @@ However, this should not happen for designs which do not support that feature.</
 }</code></pre>
 </div>
 </div>
+<div class="paragraph">
+<p>By default, a feature is turned off. An unknown feature name causes a validation error when the design is uploaded.
+The following features are supported:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Feature</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>formFieldRules</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The content editor supports form field rules. The design must include the NPM library bsi-cx/webfrontend to use this feature.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>prefixRelativeUrlsInStyleAttribute</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prefixes relative URLs in CSS <code>url()</code> functions of <code>style</code> attributes, see <a href="#prefix-relative-urls-style" class="local">URLs in Style Attributes</a>. Available in BSI CX versions greater than <code>25.2.35</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>prefixRelativeUrlsInMsoComments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prefixes relative URLs in MSO conditional comments for Outlook, see <a href="#prefix-relative-urls-mso" class="local">URLs in MSO Conditional Comments</a>. Available in BSI CX versions greater than <code>25.2.35</code>.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect1">
