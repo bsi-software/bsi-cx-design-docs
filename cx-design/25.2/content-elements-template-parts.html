@@ -273,15 +273,107 @@ The second exposes a boolean value, that in this example is used to set the text
 <p><code>partContextId</code> (string): Defines the unique ID for this template part. This ID is used as variable name to read and write values from and to the context.</p>
 </li>
 <li>
-<p><code>label</code> (string): The label the user sees in the content editor UI.</p>
+<p><code>label</code> (string): Optional label shown in the content editor UI.</p>
+</li>
+<li>
+<p><code>tooltip</code> (string): Optional tooltip shown in the content editor UI.</p>
+</li>
+<li>
+<p><code>groupBoxId</code> (string): Optional identifier of the group box this template part belongs to.</p>
+</li>
+<li>
+<p><code>tooltip</code> (string): Optional tooltip shown in the content editor UI.</p>
+</li>
+<li>
+<p><code>groupBoxId</code> (string): Optional ID of the group box this template part belongs to.</p>
 </li>
 <li>
 <p><code>config</code> (object): An optional configuration object, different for each template part type. Check the list of template parts at the end of this chapter for detailed infos.</p>
 </li>
 <li>
+<p><code>gridData</code> (object): Optional layout configuration used to position the field within a group box.</p>
+</li>
+<li>
+<p><code>gridData.w</code> (integer): Width of the field within the group box grid layout.</p>
+</li>
+<li>
+<p><code>gridData.h</code> (integer): Height of the field within the group box grid layout.</p>
+</li>
+<li>
 <p><code>enabled</code> (boolean): An optional boolean value that controls whether the template part is visible in the content editor UI. The default value is <code>true</code>. You must only set this property, if the value should be <code>false</code>. This property is available in BSI CX versions greater than <code>25.2.34</code>.</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>Example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "partId": "plain-text",
+  "partContextId": "headline",
+  "label": "Headline",
+  "tooltip": "Displayed as the main title of the content element.",
+  "groupBoxId": "general",
+  "gridData": {
+    "w": 2,
+    "h": 1
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_group_boxes"><a class="anchor local" href="#_group_boxes"></a>Group Boxes</h3>
+<div class="paragraph">
+<p>Group boxes can be used to structure template parts within the content editor. This feature is available in BSI CX versions greater than <code>25.2.35</code>.</p>
+</div>
+<div class="paragraph">
+<p>Example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "groupBoxId": "general",
+  "label": "General Settings",
+  "subLabel": "Basic configuration of the content element",
+  "tooltip": "Configuration options shown in this section",
+  "expandable": true,
+  "expanded": false,
+  "columnCount": 1
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Supported properties:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>groupBoxId</code> (string): Unique identifier of the group box.</p>
+</li>
+<li>
+<p><code>label</code> (string): Title displayed in the content editor.</p>
+</li>
+<li>
+<p><code>subLabel</code> (string): Optional description displayed below the title.</p>
+</li>
+<li>
+<p><code>tooltip</code> (string): Optional tooltip shown in the content editor.</p>
+</li>
+<li>
+<p><code>expandable</code> (boolean): Defines whether the group box can be collapsed and expanded by the user.</p>
+</li>
+<li>
+<p><code>expanded</code> (boolean): Defines the initial expanded state of an expandable group box.</p>
+</li>
+<li>
+<p><code>columnCount</code> (integer): Defines the number of columns used to arrange the contained template parts.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Template parts can be assigned to a group box using the <code>groupBoxId</code> property.</p>
 </div>
 </div>
 <div class="sect2">
@@ -703,6 +795,12 @@ It allows to define a list of key/value options in the design and provides the k
 <li>
 <p><strong>value</strong>: The value that is exposed in the variable context of the template part</p>
 </li>
+<li>
+<p><strong>icon</strong>: Optional icon displayed together with the option in the content editor</p>
+</li>
+<li>
+<p><strong>color</strong>: Optional color to display. Supports hexadecimal color values (for example #FF0000) and CSS color names (for example red).</p>
+</li>
 </ul>
 </div>
 </li>
@@ -717,14 +815,33 @@ It allows to define a list of key/value options in the design and provides the k
   "options": [
     {
       "text": "Ja",
-      "value": "yes"
+      "value": "yes",
+      "icon": "fa-check"
+      "color": "green"
     },
     {
       "text": "Nein",
-      "value": "no"
+      "value": "no",
+      "icon": "warning"
+      "color": "#FFFFFF"
     }
   ]
 }</code></pre>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_font_awesome_icons"><a class="anchor local" href="#_font_awesome_icons"></a>Font Awesome Icons</h5>
+<div class="paragraph">
+<p>Font Awesome icons can be configured using the <code>fa-</code> prefix.</p>
+</div>
+<div class="paragraph">
+<p>Only Font Awesome version <code>5.15.4</code> and earlier is supported. When using the Font Awesome icon search, the corresponding version filter must be selected.</p>
+</div>
+<div class="paragraph">
+<p>Only Classic icons are supported and rendered using the Light style. Other styles such as Duotone or Thin are ignored.</p>
+</div>
+<div class="paragraph">
+<p>Icons from the Brands category are not supported.</p>
 </div>
 </div>
 </div>
